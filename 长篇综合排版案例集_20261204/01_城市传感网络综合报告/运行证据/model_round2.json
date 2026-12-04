@@ -1,0 +1,90 @@
+{
+  "proposals": {
+    "schema": "texopt.proposals/v1",
+    "round": 2,
+    "assessment": "单栏稿现已消除全部越界，仍有第4页半页空白与首图晚于所属说明的问题；试验有明确阅读目的的浮动位置及适度段距，保持原件、分页保护、版心和正文不变。",
+    "proposals": [
+      {
+        "id": "flow-back-near-context",
+        "issue": "figure_text_relation",
+        "location": "第2页图1，所属任务说明在第1页",
+        "severity": "moderate",
+        "reason": "首轮!b使首图落到第2页下部，已晚于窗口章节。试验页顶位置，让图更接近前面的任务说明；提案只在全局验收改善时采纳。",
+        "action": "set_float_spec",
+        "target": "figure#1",
+        "params": {
+          "spec": "!t"
+        }
+      },
+      {
+        "id": "curve-after-window-text",
+        "issue": "figure_text_relation",
+        "location": "第3页图2与窗口章节",
+        "severity": "moderate",
+        "reason": "曲线当前先于所属窗口章节标题出现；页底位置可能恢复先阅读窗口约定再看曲线的顺序，同时改变前后页面的浮动分配。",
+        "action": "set_float_spec",
+        "target": "figure#3",
+        "params": {
+          "spec": "!b"
+        }
+      },
+      {
+        "id": "table-after-input-text",
+        "issue": "table_text_relation",
+        "location": "第2页表1与输入检查说明",
+        "severity": "moderate",
+        "reason": "表1当前在输入说明末尾之前进入页顶，试验页底让读者先读解释；该动作同时可能释放与曲线相邻的页面位置。",
+        "action": "set_float_spec",
+        "target": "table#2",
+        "params": {
+          "spec": "!b"
+        }
+      },
+      {
+        "id": "paragraph-rhythm",
+        "issue": "page_balance",
+        "location": "整篇段距与第4页空白",
+        "severity": "moderate",
+        "reason": "本稿有首行缩进，可以试验4pt段距以减少额外疏松；不删除受保护分页，由整篇评分决定是否有实际改善。",
+        "action": "normalize_parskip",
+        "params": {
+          "max_pt": 4
+        }
+      }
+    ]
+  },
+  "outcome": {
+    "applied": [
+      {
+        "id": "curve-after-window-text",
+        "note": "定点浮动体参数 -> [!b]（figure#3[tbp]）",
+        "l": [],
+        "a": 1.705,
+        "i": 5.2,
+        "m1": 46.81,
+        "m2": 1.705
+      },
+      {
+        "id": "table-after-input-text",
+        "note": "定点浮动体参数 -> [!b]（table#2[tbp]）",
+        "l": [],
+        "a": 1.703,
+        "i": 5.2,
+        "m1": 46.81,
+        "m2": 1.703
+      }
+    ],
+    "rejected": [
+      {
+        "id": "flow-back-near-context",
+        "reason": "model1 与 model2 均无改善"
+      },
+      {
+        "id": "paragraph-rhythm",
+        "reason": "model1 变差 46.81 -> 51.31（两线分离：model2 的改善不再补偿 model1 的回退）"
+      }
+    ],
+    "blocked": [],
+    "skipped": []
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "proposals": {
+    "schema": "texopt.proposals/v1",
+    "round": 1,
+    "assessment": "依据完整请求包与逐页图，修复真实栏宽与默认阈值之间的覆盖缺口，保持正文和原图。",
+    "proposals": [
+      {
+        "id": "width-1",
+        "issue": "column_overflow",
+        "location": "图1，原规则稿第1页",
+        "severity": "moderate",
+        "reason": "页面显示图形覆盖邻栏或超出外侧版心；104–112mm低于默认150mm阈值，但大于实际约76mm栏宽。用本栏宽度缩放同一原图，保持图中文字可读。",
+        "action": "set_fig_width",
+        "target": "fig#1",
+        "params": {
+          "width": "\\linewidth"
+        }
+      },
+      {
+        "id": "width-2",
+        "issue": "column_overflow",
+        "location": "图2，原规则稿第3页",
+        "severity": "moderate",
+        "reason": "页面显示图形覆盖邻栏或超出外侧版心；104–112mm低于默认150mm阈值，但大于实际约76mm栏宽。用本栏宽度缩放同一原图，保持图中文字可读。",
+        "action": "set_fig_width",
+        "target": "fig#2",
+        "params": {
+          "width": "\\linewidth"
+        }
+      },
+      {
+        "id": "width-3",
+        "issue": "column_overflow",
+        "location": "图3，原规则稿第5页",
+        "severity": "moderate",
+        "reason": "页面显示图形覆盖邻栏或超出外侧版心；104–112mm低于默认150mm阈值，但大于实际约76mm栏宽。用本栏宽度缩放同一原图，保持图中文字可读。",
+        "action": "set_fig_width",
+        "target": "fig#3",
+        "params": {
+          "width": "\\linewidth"
+        }
+      },
+      {
+        "id": "width-4",
+        "issue": "column_overflow",
+        "location": "图4，原规则稿第6页",
+        "severity": "moderate",
+        "reason": "页面显示图形覆盖邻栏或超出外侧版心；104–112mm低于默认150mm阈值，但大于实际约76mm栏宽。用本栏宽度缩放同一原图，保持图中文字可读。",
+        "action": "set_fig_width",
+        "target": "fig#4",
+        "params": {
+          "width": "\\linewidth"
+        }
+      },
+      {
+        "id": "width-5",
+        "issue": "column_overflow",
+        "location": "图5，原规则稿第7页",
+        "severity": "moderate",
+        "reason": "页面显示图形覆盖邻栏或超出外侧版心；104–112mm低于默认150mm阈值，但大于实际约76mm栏宽。用本栏宽度缩放同一原图，保持图中文字可读。",
+        "action": "set_fig_width",
+        "target": "fig#5",
+        "params": {
+          "width": "\\linewidth"
+        }
+      },
+      {
+        "id": "flow-after-intro",
+        "issue": "figure_text_relation",
+        "location": "首页首图与任务说明",
+        "severity": "moderate",
+        "reason": "规则稿首图进入摘要旁；图1解释处理流程，建议放在本页底部，与任务说明形成先读文字后看流程的顺序。由全篇评分检验是否保留。",
+        "action": "set_float_spec",
+        "target": "figure#1",
+        "params": {
+          "spec": "!b"
+        }
+      }
+    ]
+  },
+  "outcome": {
+    "applied": [
+      {
+        "id": "width-1",
+        "note": "定点插图宽度（#1:110mm->\\linewidth）",
+        "l": [],
+        "a": 0.908,
+        "i": 3.6,
+        "m1": 178.08,
+        "m2": 0.908
+      },
+      {
+        "id": "width-2",
+        "note": "定点插图宽度（#2:104mm->\\linewidth）",
+        "l": [],
+        "a": 0.907,
+        "i": 4.0,
+        "m1": 153.04,
+        "m2": 0.907
+      },
+      {
+        "id": "width-3",
+        "note": "定点插图宽度（#3:112mm->\\linewidth）",
+        "l": [],
+        "a": 0.817,
+        "i": 4.4,
+        "m1": 128.0,
+        "m2": 0.817
+      },
+      {
+        "id": "width-4",
+        "note": "定点插图宽度（#4:106mm->\\linewidth）",
+        "l": [],
+        "a": 0.674,
+        "i": 4.8,
+        "m1": 102.96,
+        "m2": 0.674
+      },
+      {
+        "id": "width-5",
+        "note": "定点插图宽度（#5:108mm->\\linewidth）",
+        "l": [],
+        "a": 0.675,
+        "i": 5.2,
+        "m1": 77.92,
+        "m2": 0.675
+      },
+      {
+        "id": "flow-after-intro",
+        "note": "定点浮动体参数 -> [!b]（figure#1[tbp]）",
+        "l": [],
+        "a": 0.525,
+        "i": 5.2,
+        "m1": 77.92,
+        "m2": 0.525
+      }
+    ],
+    "rejected": [],
+    "blocked": [],
+    "skipped": []
+  }
+}

@@ -1,0 +1,294 @@
+[
+  {
+    "id": "noindent-38",
+    "kind": "noindent",
+    "line": 38,
+    "severity": "cosmetic",
+    "location": "",
+    "issue": "\\noindent 手工取消缩进（应交给文档全局样式）",
+    "suggestion": "删除该 \\noindent，让段落缩进交给文档全局样式（除非紧跟在定理类环境后需抑制缩进）",
+    "edit_hint": "",
+    "suggested_actions": [],
+    "source_line": "\\noindent\\textbf{关键词：}合成事件；协同核验；恢复协议；状态追溯；可重复执行"
+  },
+  {
+    "id": "manual_pagebreak-48",
+    "kind": "manual_pagebreak",
+    "line": 48,
+    "severity": "moderate",
+    "location": "",
+    "issue": "手动分页 \\newpage（需区分结构分隔与连续正文分页；有用途的边界保留）",
+    "suggestion": "先确认分页用途：章节/附录另起页与 clearpage 图表冲刷应保留。白名单动作仅逐处尝试普通连续正文分页；上下文不明时不删除，不能仅凭留白面积或页数减少判断收益。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "remove_manual_pagebreak"
+    ],
+    "source_line": "\\newpage"
+  },
+  {
+    "id": "overfull_hbox-56",
+    "kind": "overfull_hbox",
+    "line": 56,
+    "severity": "moderate",
+    "location": "",
+    "issue": "正文行溢出 87.91898pt too wide（第 56--57 行）",
+    "suggestion": "定位到该行的长词/长公式：允许断词（插入 \\- 或 hyphenat 规则）、把长 URL 换 \\url{...}、或轻微改写该句（保义）让断行点更多。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_fig_width",
+      "set_fig_width",
+      "add_hyphenation_points",
+      "fix_table_width",
+      "sanitize_float_specs"
+    ],
+    "source_line": "\\includegraphics[width=107mm]{figs/figure1.pdf}"
+  },
+  {
+    "id": "size_switch-88",
+    "kind": "size_switch",
+    "line": 88,
+    "severity": "moderate",
+    "location": "",
+    "issue": "行内字号切换 \\Large（应交给全局样式/宏）",
+    "suggestion": "行内字号切换通常是手工模拟结构层次；若它本意是标题/小标题，请改用 \\section/\\subsection 等语义结构，否则删除（闭环已自动删除正文行内字号乱标，如仍存在说明它在数学/表格等保护区）",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_local_font_size"
+    ],
+    "source_line": "{\\Large 对于类型正确但取值超出预设演示范围的字段，流程同时保存原值和范围标记。范围标记只提示需要复核，不对原值截断或重标度。截断虽然可能让表格更整齐，却会改变后续汇总使用的数值；在本演示中，任何这种内容处理都必须先成为明确的数据规则，而不能隐藏在格式清理步骤中。}"
+  },
+  {
+    "id": "size_switch-107",
+    "kind": "size_switch",
+    "line": 107,
+    "severity": "moderate",
+    "location": "",
+    "issue": "行内字号切换 \\Huge（应交给全局样式/宏）",
+    "suggestion": "行内字号切换通常是手工模拟结构层次；若它本意是标题/小标题，请改用 \\section/\\subsection 等语义结构，否则删除（闭环已自动删除正文行内字号乱标，如仍存在说明它在数学/表格等保护区）",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_local_font_size"
+    ],
+    "source_line": "\\section{\\Huge 事件窗口与任务关联}"
+  },
+  {
+    "id": "overfull_hbox-122",
+    "kind": "overfull_hbox",
+    "line": 122,
+    "severity": "moderate",
+    "location": "",
+    "issue": "正文行溢出 96.4548pt too wide（第 122--123 行）",
+    "suggestion": "定位到该行的长词/长公式：允许断词（插入 \\- 或 hyphenat 规则）、把长 URL 换 \\url{...}、或轻微改写该句（保义）让断行点更多。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_fig_width",
+      "set_fig_width",
+      "add_hyphenation_points",
+      "fix_table_width",
+      "sanitize_float_specs"
+    ],
+    "source_line": "\\includegraphics[width=110mm]{figs/figure2.pdf}"
+  },
+  {
+    "id": "size_switch-234",
+    "kind": "size_switch",
+    "line": 234,
+    "severity": "moderate",
+    "location": "",
+    "issue": "行内字号切换 \\Large（应交给全局样式/宏）",
+    "suggestion": "行内字号切换通常是手工模拟结构层次；若它本意是标题/小标题，请改用 \\section/\\subsection 等语义结构，否则删除（闭环已自动删除正文行内字号乱标，如仍存在说明它在数学/表格等保护区）",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_local_font_size"
+    ],
+    "source_line": "{\\Large 异常恢复分为可重复执行和需要人工决定两类。文件暂时不可读属于前者，来源身份冲突属于后者。可重复执行的步骤使用相同输入重新运行，并限制尝试次数；需要人工决定的步骤则停止自动推进，记录待办原因。不能以不断重试代替缺失的判断依据，也不能把超时直接解释为数据无效。}"
+  },
+  {
+    "id": "overfull_hbox-242",
+    "kind": "overfull_hbox",
+    "line": 242,
+    "severity": "moderate",
+    "location": "",
+    "issue": "正文行溢出 87.91898pt too wide（第 242--243 行）",
+    "suggestion": "定位到该行的长词/长公式：允许断词（插入 \\- 或 hyphenat 规则）、把长 URL 换 \\url{...}、或轻微改写该句（保义）让断行点更多。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_fig_width",
+      "set_fig_width",
+      "add_hyphenation_points",
+      "fix_table_width",
+      "sanitize_float_specs"
+    ],
+    "source_line": "\\includegraphics[width=107mm]{figs/figure4.pdf}"
+  },
+  {
+    "id": "overfull_hbox-267",
+    "kind": "overfull_hbox",
+    "line": 267,
+    "severity": "moderate",
+    "location": "",
+    "issue": "正文行溢出 96.4548pt too wide（第 267--268 行）",
+    "suggestion": "定位到该行的长词/长公式：允许断词（插入 \\- 或 hyphenat 规则）、把长 URL 换 \\url{...}、或轻微改写该句（保义）让断行点更多。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_fig_width",
+      "set_fig_width",
+      "add_hyphenation_points",
+      "fix_table_width",
+      "sanitize_float_specs"
+    ],
+    "source_line": "\\includegraphics[width=110mm]{figs/figure5.pdf}"
+  },
+  {
+    "id": "size_switch-298",
+    "kind": "size_switch",
+    "line": 298,
+    "severity": "moderate",
+    "location": "",
+    "issue": "行内字号切换 \\Huge（应交给全局样式/宏）",
+    "suggestion": "行内字号切换通常是手工模拟结构层次；若它本意是标题/小标题，请改用 \\section/\\subsection 等语义结构，否则删除（闭环已自动删除正文行内字号乱标，如仍存在说明它在数学/表格等保护区）",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_local_font_size"
+    ],
+    "source_line": "\\section{\\Huge 多设备冲突与一致性约定}"
+  },
+  {
+    "id": "size_switch-352",
+    "kind": "size_switch",
+    "line": 352,
+    "severity": "moderate",
+    "location": "",
+    "issue": "行内字号切换 \\Large（应交给全局样式/宏）",
+    "suggestion": "行内字号切换通常是手工模拟结构层次；若它本意是标题/小标题，请改用 \\section/\\subsection 等语义结构，否则删除（闭环已自动删除正文行内字号乱标，如仍存在说明它在数学/表格等保护区）",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_local_font_size"
+    ],
+    "source_line": "\\subsection{\\Large 逻辑时间与关闭边界}"
+  },
+  {
+    "id": "size_switch-365",
+    "kind": "size_switch",
+    "line": 365,
+    "severity": "moderate",
+    "location": "",
+    "issue": "行内字号切换 \\Large（应交给全局样式/宏）",
+    "suggestion": "行内字号切换通常是手工模拟结构层次；若它本意是标题/小标题，请改用 \\section/\\subsection 等语义结构，否则删除（闭环已自动删除正文行内字号乱标，如仍存在说明它在数学/表格等保护区）",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_local_font_size"
+    ],
+    "source_line": "{\\Large 对于跨窗口的因果关联，本文只使用显式给定的前后凭据。一个事件较早发生并不足以证明它导致另一个事件。重放图中的连线表示处理依赖或明示引用，不能被解读成自动发现的因果结论。这样限定连线含义，也有助于把图形外观变化与内容变化分开核对。}"
+  },
+  {
+    "id": "overfull_hbox-373",
+    "kind": "overfull_hbox",
+    "line": 373,
+    "severity": "moderate",
+    "location": "",
+    "issue": "正文行溢出 96.4548pt too wide（第 373--374 行）",
+    "suggestion": "定位到该行的长词/长公式：允许断词（插入 \\- 或 hyphenat 规则）、把长 URL 换 \\url{...}、或轻微改写该句（保义）让断行点更多。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_fig_width",
+      "set_fig_width",
+      "add_hyphenation_points",
+      "fix_table_width",
+      "sanitize_float_specs"
+    ],
+    "source_line": "\\includegraphics[width=110mm]{figs/figure8.pdf}"
+  },
+  {
+    "id": "size_switch-409",
+    "kind": "size_switch",
+    "line": 409,
+    "severity": "moderate",
+    "location": "",
+    "issue": "行内字号切换 \\small（应交给全局样式/宏）",
+    "suggestion": "行内字号切换通常是手工模拟结构层次；若它本意是标题/小标题，请改用 \\section/\\subsection 等语义结构，否则删除（闭环已自动删除正文行内字号乱标，如仍存在说明它在数学/表格等保护区）",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_local_font_size"
+    ],
+    "source_line": "{\\small 输出变化被分为成员变化、状态变化和数值变化三类。成员变化需要追溯来源，状态变化需要追溯检查规则，数值变化需要重新执行公式。三类变化可能同时出现，但不能用同一段含糊说明代替。图中的不同颜色对应变化类别，颜色本身不表示问题严重程度。}"
+  },
+  {
+    "id": "overfull_hbox-415",
+    "kind": "overfull_hbox",
+    "line": 415,
+    "severity": "moderate",
+    "location": "",
+    "issue": "正文行溢出 79.38316pt too wide（第 415--416 行）",
+    "suggestion": "定位到该行的长词/长公式：允许断词（插入 \\- 或 hyphenat 规则）、把长 URL 换 \\url{...}、或轻微改写该句（保义）让断行点更多。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_fig_width",
+      "set_fig_width",
+      "add_hyphenation_points",
+      "fix_table_width",
+      "sanitize_float_specs"
+    ],
+    "source_line": "\\includegraphics[width=104mm]{figs/figure9.pdf}"
+  },
+  {
+    "id": "size_switch-427",
+    "kind": "size_switch",
+    "line": 427,
+    "severity": "moderate",
+    "location": "",
+    "issue": "行内字号切换 \\Huge（应交给全局样式/宏）",
+    "suggestion": "行内字号切换通常是手工模拟结构层次；若它本意是标题/小标题，请改用 \\section/\\subsection 等语义结构，否则删除（闭环已自动删除正文行内字号乱标，如仍存在说明它在数学/表格等保护区）",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_local_font_size"
+    ],
+    "source_line": "\\section{\\Huge 资源预算与队列背压}"
+  },
+  {
+    "id": "overfull_hbox-464",
+    "kind": "overfull_hbox",
+    "line": 464,
+    "severity": "moderate",
+    "location": "",
+    "issue": "正文行溢出 87.91898pt too wide（第 464--465 行）",
+    "suggestion": "定位到该行的长词/长公式：允许断词（插入 \\- 或 hyphenat 规则）、把长 URL 换 \\url{...}、或轻微改写该句（保义）让断行点更多。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_fig_width",
+      "set_fig_width",
+      "add_hyphenation_points",
+      "fix_table_width",
+      "sanitize_float_specs"
+    ],
+    "source_line": "\\includegraphics[width=107mm]{figs/figure10.pdf}"
+  },
+  {
+    "id": "size_switch-485",
+    "kind": "size_switch",
+    "line": 485,
+    "severity": "moderate",
+    "location": "",
+    "issue": "行内字号切换 \\Large（应交给全局样式/宏）",
+    "suggestion": "行内字号切换通常是手工模拟结构层次；若它本意是标题/小标题，请改用 \\section/\\subsection 等语义结构，否则删除（闭环已自动删除正文行内字号乱标，如仍存在说明它在数学/表格等保护区）",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_local_font_size"
+    ],
+    "source_line": "{\\Large 外部引用必须固定到明确版本。本文链接使用示例域名，不声称提供真实服务；路径中的版本段用于说明引用口径。若真实资源只能通过会变化的入口访问，就需要另存访问时的内容快照与来源说明。否则后来打开相同链接也可能获得不同输入，无法完成复现核对。}"
+  },
+  {
+    "id": "size_switch-506",
+    "kind": "size_switch",
+    "line": 506,
+    "severity": "moderate",
+    "location": "",
+    "issue": "行内字号切换 \\Large（应交给全局样式/宏）",
+    "suggestion": "行内字号切换通常是手工模拟结构层次；若它本意是标题/小标题，请改用 \\section/\\subsection 等语义结构，否则删除（闭环已自动删除正文行内字号乱标，如仍存在说明它在数学/表格等保护区）",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_local_font_size"
+    ],
+    "source_line": "\\subsection{\\Large 材料交接与复核条件}"
+  }
+]

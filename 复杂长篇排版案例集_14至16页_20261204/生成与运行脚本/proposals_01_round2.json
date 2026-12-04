@@ -1,0 +1,18 @@
+{
+  "schema": "texopt.proposals/v1",
+  "round": 2,
+  "assessment": "首轮后重新逐页审阅，宽度与文字溢出已修复，继续有限试验图表上下文顺序和整篇节奏。",
+  "proposals": [
+    {
+      "id": "paragraph-rhythm-6",
+      "issue": "page_rhythm",
+      "location": "整篇段距与第15页自然尾白",
+      "severity": "moderate",
+      "reason": "全篇有首行缩进且段距8pt，试验温和收至6pt，让多图与正文的跨页分配更连续。保留末页自然留白，不动字号和页边距，不补写或删除内容。若无法改善则停止该分支继续试错。",
+      "action": "normalize_parskip",
+      "params": {
+        "max_pt": 6
+      }
+    }
+  ]
+}

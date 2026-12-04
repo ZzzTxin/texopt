@@ -1,0 +1,156 @@
+{
+  "synthetic": true,
+  "date": "2026-12-04",
+  "title": "流域多源监测的协同核验与异常追溯",
+  "generator": "workbench/complex_showcase_20261204/build_originals.py",
+  "frozen_original_hashes": {
+    "main.tex": "c0beb2c24d76b87ad88514af882bda5500e5f8032a437533a1f436ff26aefd62",
+    "figs/figure1.pdf": "35458d3d19051856626d3a4d98b3525273efe8cb58451cc5e18d685f3c59209e",
+    "figs/figure10.pdf": "a6b5f6145ea9f50c46ec788b63e8f552abe8b2e4c065927a49e281067610b7e5",
+    "figs/figure2.pdf": "159c06a1baf9dd3b75e9dbc7cb26d742af9ae7b8ab0baa6e1fef5875d47fa985",
+    "figs/figure3.pdf": "ef3440a5c926b97a7295eea9eb2edbc337de5eb6b9d97cb25fd49d73b126b1cf",
+    "figs/figure4.pdf": "2229bd01d23ecba48f3456a55a6af2221f69aa5e52e8d46111f19e148ee2a64a",
+    "figs/figure5.pdf": "147ed84f193796282ffb23413c5b67214a1a81bf7ad60e5924772a01f4c58a2a",
+    "figs/figure6.pdf": "b97c7d0ae34b33addf5397145eeabf43f67bb7f033bd917712996c6e5f01793a",
+    "figs/figure8.pdf": "b6b26d5935be52696f62b0baed4783a7e550a10177a69f714460070f51264326",
+    "figs/figure9.pdf": "0d6ee89ba134e56e488b0399ac7737c2b0015412fffea54c90d5d8c98cd84032",
+    "figs/pair_a.pdf": "805bd36b11b2715984734a3e7ac05a057abb9e9e2a5d5b42ab86fc67debc741c",
+    "figs/pair_b.pdf": "95aae7a943cc872790aae3727f120aefe7b2bcfc6d48262237a3d6f833658069"
+  },
+  "deliberate_layout_defects": [
+    {
+      "id": "absolute_figure",
+      "name": "绝对图宽超过真实栏宽或版心",
+      "location": "源码标签fig:f1、f2、f4、f5、f8、f9、f10",
+      "available_action": "set_fig_width"
+    },
+    {
+      "id": "relative_figure",
+      "name": "相对图宽大于一栏",
+      "location": "图3：1.12\\linewidth",
+      "available_action": "normalize_fig_width"
+    },
+    {
+      "id": "figure_height",
+      "name": "纵向流程图高度过大",
+      "location": "恢复协议图（源码fig:f6）：0.47\\textheight",
+      "available_action": "reduce_oversized_figures"
+    },
+    {
+      "id": "subfigure_sum",
+      "name": "并排子图总宽超栏",
+      "location": "图7：0.56+0.55倍栏宽",
+      "available_action": "reduce_oversized_figures"
+    },
+    {
+      "id": "table_width",
+      "name": "长说明列造成表格过宽",
+      "location": "表1、2、3、5、6",
+      "available_action": "fix_table_width"
+    },
+    {
+      "id": "table_narrow",
+      "name": "固定列过窄导致表格失衡",
+      "location": "表4",
+      "available_action": "fix_table_width"
+    },
+    {
+      "id": "title_size",
+      "name": "文档标题字号过大",
+      "location": "首页标题",
+      "available_action": "normalize_title"
+    },
+    {
+      "id": "heading_size",
+      "name": "章节及小节标题字号超限",
+      "location": "第3、8、11节及两处小节",
+      "available_action": "normalize_heading_size"
+    },
+    {
+      "id": "local_size",
+      "name": "正文局部字号不统一",
+      "location": "第2、6、9、10、12节",
+      "available_action": "normalize_local_font_size"
+    },
+    {
+      "id": "manual_vspace",
+      "name": "连续正文中的过大垂直间距",
+      "location": "第3、6、12节",
+      "available_action": "remove_excessive_vspace"
+    },
+    {
+      "id": "list_spacing",
+      "name": "普通及嵌套列表间距过大",
+      "location": "第2、4、7、11、13节",
+      "available_action": "reduce_list_spacing"
+    },
+    {
+      "id": "manual_pagebreak",
+      "name": "普通连续正文中的误分页",
+      "location": "第1节图表之前",
+      "available_action": "remove_manual_pagebreak"
+    },
+    {
+      "id": "long_identifier",
+      "name": "长英文凭据不可断行",
+      "location": "第7、12节",
+      "available_action": "add_hyphenation_points"
+    },
+    {
+      "id": "long_url",
+      "name": "长URL的连续字符溢出",
+      "location": "第7节",
+      "available_action": "break_long_urls"
+    },
+    {
+      "id": "header_abnormal",
+      "name": "长页眉挤占或越过版心",
+      "location": "第2页开始的页眉",
+      "available_action": "normalize_header"
+    },
+    {
+      "id": "float_placement",
+      "name": "H强排与不稳定浮动参数",
+      "location": "十张图与六张表，部分连续排列",
+      "available_action": "sanitize_float_specs / set_float_spec"
+    },
+    {
+      "id": "parskip",
+      "name": "全局段距偏大",
+      "location": "导言区9pt段距",
+      "available_action": "normalize_parskip"
+    }
+  ],
+  "object_counts": {
+    "sections": 14,
+    "subsections": 2,
+    "figures": 10,
+    "image_files": 11,
+    "tables": 6,
+    "display_equations": 4
+  },
+  "generation_capacity_check": {
+    "case": "01_流域多源监测技术报告",
+    "draft_only": true,
+    "original_pages": 16,
+    "capacity_pages": 15,
+    "characters": 16556,
+    "core_paragraphs": 5,
+    "extra_paragraphs": 6,
+    "semantic_estimate_preserved": true,
+    "source_sha256": "c0beb2c24d76b87ad88514af882bda5500e5f8032a437533a1f436ff26aefd62"
+  },
+  "content_policy": "合成内容生成后冻结；正文、公式、交叉引用、图表内容不改，优化仅发生在workbench副本。",
+  "figure_label_to_printed_order": {
+    "fig:f1": 1,
+    "fig:f2": 2,
+    "fig:f3": 3,
+    "fig:f4": 4,
+    "fig:f6": 5,
+    "fig:f5": 6,
+    "fig:f7": 7,
+    "fig:f8": 8,
+    "fig:f9": 9,
+    "fig:f10": 10
+  }
+}

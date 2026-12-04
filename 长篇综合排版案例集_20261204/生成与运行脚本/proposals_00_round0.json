@@ -1,0 +1,19 @@
+{
+  "schema": "texopt.proposals/v1",
+  "round": 0,
+  "assessment": "依据完整请求包与逐页图，修复真实栏宽与默认阈值之间的覆盖缺口，保持正文和原图。",
+  "proposals": [
+    {
+      "id": "word-step4",
+      "issue": "residual_long_identifier",
+      "location": "规则稿第8页，追溯编号",
+      "severity": "moderate",
+      "reason": "默认间隔12仍有41.21144pt溢出，不能在当前已分段源码上重新命中；从相同冻结原稿使用间隔4的白名单断词，保留全部字符。",
+      "action": "add_hyphenation_points",
+      "params": {
+        "min_chars": 80,
+        "step": 4
+      }
+    }
+  ]
+}

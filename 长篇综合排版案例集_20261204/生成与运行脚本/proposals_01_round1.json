@@ -1,0 +1,79 @@
+{
+  "schema": "texopt.proposals/v1",
+  "round": 1,
+  "assessment": "重放分支已消除长编号溢出，结合8页请求图继续缩回五张超出版心的图片，并检验首图阅读顺序。",
+  "proposals": [
+    {
+      "id": "width-1",
+      "issue": "column_overflow",
+      "location": "图1，重放分支第2页",
+      "severity": "moderate",
+      "reason": "绝对图宽145–149mm超过本稿140mm版心，但小于默认150mm阈值；按实际页面将原图缩至版心，保留图中文字与矢量细节。",
+      "action": "set_fig_width",
+      "target": "fig#1",
+      "params": {
+        "width": "\\linewidth"
+      }
+    },
+    {
+      "id": "width-2",
+      "issue": "column_overflow",
+      "location": "图2，重放分支第3页",
+      "severity": "moderate",
+      "reason": "绝对图宽145–149mm超过本稿140mm版心，但小于默认150mm阈值；按实际页面将原图缩至版心，保留图中文字与矢量细节。",
+      "action": "set_fig_width",
+      "target": "fig#2",
+      "params": {
+        "width": "\\linewidth"
+      }
+    },
+    {
+      "id": "width-3",
+      "issue": "column_overflow",
+      "location": "图3，重放分支第6页",
+      "severity": "moderate",
+      "reason": "绝对图宽145–149mm超过本稿140mm版心，但小于默认150mm阈值；按实际页面将原图缩至版心，保留图中文字与矢量细节。",
+      "action": "set_fig_width",
+      "target": "fig#3",
+      "params": {
+        "width": "\\linewidth"
+      }
+    },
+    {
+      "id": "width-4",
+      "issue": "column_overflow",
+      "location": "图4，重放分支第7页",
+      "severity": "moderate",
+      "reason": "绝对图宽145–149mm超过本稿140mm版心，但小于默认150mm阈值；按实际页面将原图缩至版心，保留图中文字与矢量细节。",
+      "action": "set_fig_width",
+      "target": "fig#4",
+      "params": {
+        "width": "\\linewidth"
+      }
+    },
+    {
+      "id": "width-5",
+      "issue": "column_overflow",
+      "location": "图5，重放分支第7页",
+      "severity": "moderate",
+      "reason": "绝对图宽145–149mm超过本稿140mm版心，但小于默认150mm阈值；按实际页面将原图缩至版心，保留图中文字与矢量细节。",
+      "action": "set_fig_width",
+      "target": "fig#5",
+      "params": {
+        "width": "\\linewidth"
+      }
+    },
+    {
+      "id": "flow-after-intro",
+      "issue": "figure_text_relation",
+      "location": "首页首图与任务说明",
+      "severity": "moderate",
+      "reason": "规则稿首图进入摘要旁；图1解释处理流程，建议放在本页底部，与任务说明形成先读文字后看流程的顺序。由全篇评分检验是否保留。",
+      "action": "set_float_spec",
+      "target": "figure#1",
+      "params": {
+        "spec": "!b"
+      }
+    }
+  ]
+}

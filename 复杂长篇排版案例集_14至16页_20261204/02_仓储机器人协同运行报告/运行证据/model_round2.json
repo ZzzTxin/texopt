@@ -1,0 +1,79 @@
+{
+  "proposals": {
+    "schema": "texopt.proposals/v1",
+    "round": 2,
+    "assessment": "首轮后重新逐页审阅，宽度与文字溢出已修复，继续有限试验图表上下文顺序和整篇节奏。",
+    "proposals": [
+      {
+        "id": "table-context-2",
+        "issue": "table_text_relation",
+        "location": "第2页表1与第2节输入说明",
+        "severity": "moderate",
+        "reason": "当前表格进入页顶且先于所属章节标题。试验页底，让解释先于单元格阅读，保留数值、列内容与表格编号，接受与否由整篇评分决定。",
+        "action": "set_float_spec",
+        "params": {
+          "spec": "!b"
+        },
+        "target": "table#2"
+      },
+      {
+        "id": "table-context-4",
+        "issue": "table_text_relation",
+        "location": "第5页表2与第5节核对结果",
+        "severity": "moderate",
+        "reason": "当前表格进入页顶且先于所属章节标题。试验页底，让解释先于单元格阅读，保留数值、列内容与表格编号，接受与否由整篇评分决定。",
+        "action": "set_float_spec",
+        "params": {
+          "spec": "!b"
+        },
+        "target": "table#4"
+      },
+      {
+        "id": "table-context-10",
+        "issue": "table_text_relation",
+        "location": "第8页表4与第8节冲突说明",
+        "severity": "moderate",
+        "reason": "当前表格进入页顶且先于所属章节标题。试验页底，让解释先于单元格阅读，保留数值、列内容与表格编号，接受与否由整篇评分决定。",
+        "action": "set_float_spec",
+        "params": {
+          "spec": "!b"
+        },
+        "target": "table#10"
+      }
+    ]
+  },
+  "outcome": {
+    "applied": [
+      {
+        "id": "table-context-2",
+        "note": "定点浮动体参数 -> [!b]（table#2[tbp]）",
+        "l": [],
+        "a": 1.706,
+        "i": 9.6,
+        "m1": 88.32,
+        "m2": 1.706
+      },
+      {
+        "id": "table-context-4",
+        "note": "定点浮动体参数 -> [!b]（table#4[tbp]）",
+        "l": [],
+        "a": 1.704,
+        "i": 9.6,
+        "m1": 88.32,
+        "m2": 1.704
+      },
+      {
+        "id": "table-context-10",
+        "note": "定点浮动体参数 -> [!b]（table#10[tbp]）",
+        "l": [],
+        "a": 1.702,
+        "i": 9.6,
+        "m1": 88.32,
+        "m2": 1.702
+      }
+    ],
+    "rejected": [],
+    "blocked": [],
+    "skipped": []
+  }
+}

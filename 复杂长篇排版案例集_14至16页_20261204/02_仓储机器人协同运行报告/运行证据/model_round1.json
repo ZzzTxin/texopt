@@ -1,0 +1,220 @@
+{
+  "proposals": {
+    "schema": "texopt.proposals/v1",
+    "round": 1,
+    "assessment": "已审阅完整请求包和全篇缩略图，结合源码目标定位逐项修复复杂浮动队列与残余布局；所有操作只提出白名单候选，编译评分决定接受或回滚。",
+    "proposals": [
+      {
+        "id": "width-1",
+        "issue": "column_overflow",
+        "location": "includegraphics#1，规则稿多处页顶与邻栏边界",
+        "severity": "moderate",
+        "reason": "页面和编译行共同确认绝对104–110mm宽度超过约76.1mm实际栏宽。逐张改为本栏宽，保持文件、比例、坐标与图注，原图字符不再覆盖邻栏。",
+        "action": "set_fig_width",
+        "params": {
+          "width": "\\linewidth"
+        },
+        "target": "fig#1"
+      },
+      {
+        "id": "width-2",
+        "issue": "column_overflow",
+        "location": "includegraphics#2，规则稿多处页顶与邻栏边界",
+        "severity": "moderate",
+        "reason": "页面和编译行共同确认绝对104–110mm宽度超过约76.1mm实际栏宽。逐张改为本栏宽，保持文件、比例、坐标与图注，原图字符不再覆盖邻栏。",
+        "action": "set_fig_width",
+        "params": {
+          "width": "\\linewidth"
+        },
+        "target": "fig#2"
+      },
+      {
+        "id": "width-4",
+        "issue": "column_overflow",
+        "location": "includegraphics#4，规则稿多处页顶与邻栏边界",
+        "severity": "moderate",
+        "reason": "页面和编译行共同确认绝对104–110mm宽度超过约76.1mm实际栏宽。逐张改为本栏宽，保持文件、比例、坐标与图注，原图字符不再覆盖邻栏。",
+        "action": "set_fig_width",
+        "params": {
+          "width": "\\linewidth"
+        },
+        "target": "fig#4"
+      },
+      {
+        "id": "width-6",
+        "issue": "column_overflow",
+        "location": "includegraphics#6，规则稿多处页顶与邻栏边界",
+        "severity": "moderate",
+        "reason": "页面和编译行共同确认绝对104–110mm宽度超过约76.1mm实际栏宽。逐张改为本栏宽，保持文件、比例、坐标与图注，原图字符不再覆盖邻栏。",
+        "action": "set_fig_width",
+        "params": {
+          "width": "\\linewidth"
+        },
+        "target": "fig#6"
+      },
+      {
+        "id": "width-9",
+        "issue": "column_overflow",
+        "location": "includegraphics#9，规则稿多处页顶与邻栏边界",
+        "severity": "moderate",
+        "reason": "页面和编译行共同确认绝对104–110mm宽度超过约76.1mm实际栏宽。逐张改为本栏宽，保持文件、比例、坐标与图注，原图字符不再覆盖邻栏。",
+        "action": "set_fig_width",
+        "params": {
+          "width": "\\linewidth"
+        },
+        "target": "fig#9"
+      },
+      {
+        "id": "width-10",
+        "issue": "column_overflow",
+        "location": "includegraphics#10，规则稿多处页顶与邻栏边界",
+        "severity": "moderate",
+        "reason": "页面和编译行共同确认绝对104–110mm宽度超过约76.1mm实际栏宽。逐张改为本栏宽，保持文件、比例、坐标与图注，原图字符不再覆盖邻栏。",
+        "action": "set_fig_width",
+        "params": {
+          "width": "\\linewidth"
+        },
+        "target": "fig#10"
+      },
+      {
+        "id": "width-11",
+        "issue": "column_overflow",
+        "location": "includegraphics#11，规则稿多处页顶与邻栏边界",
+        "severity": "moderate",
+        "reason": "页面和编译行共同确认绝对104–110mm宽度超过约76.1mm实际栏宽。逐张改为本栏宽，保持文件、比例、坐标与图注，原图字符不再覆盖邻栏。",
+        "action": "set_fig_width",
+        "params": {
+          "width": "\\linewidth"
+        },
+        "target": "fig#11"
+      },
+      {
+        "id": "flow-after-intro",
+        "issue": "figure_text_relation",
+        "location": "规则稿首页图1位于摘要旁",
+        "severity": "moderate",
+        "reason": "流程图解释正文处理路径，页底位置有助于先阅读摘要和任务边界再看流程，逐篇检验实际接受结果。",
+        "action": "set_float_spec",
+        "params": {
+          "spec": "!b"
+        },
+        "target": "figure#1"
+      },
+      {
+        "id": "retry-local-font",
+        "issue": "mixed_typography",
+        "location": "第2、6、9、10、12节与标题",
+        "severity": "moderate",
+        "reason": "规则初次归一字号被评分回滚，图片越栏修复后页面状态已改变；重试白名单归一，消除正文大字号突变及章节超限。",
+        "action": "normalize_local_font_size",
+        "params": {}
+      },
+      {
+        "id": "retry-pagebreak",
+        "issue": "reading_continuity",
+        "location": "第1节图表之前的普通正文分页",
+        "severity": "moderate",
+        "reason": "该分页不承担章节或图表边界，规则初次评分拒绝；当前布局改变后重试受保护动作，仍逐步全局验收。",
+        "action": "remove_manual_pagebreak",
+        "params": {}
+      }
+    ]
+  },
+  "outcome": {
+    "applied": [
+      {
+        "id": "width-1",
+        "note": "定点插图宽度（#1:107mm->\\linewidth）",
+        "l": [],
+        "a": 1.051,
+        "i": 7.2,
+        "m1": 328.56,
+        "m2": 1.051
+      },
+      {
+        "id": "width-2",
+        "note": "定点插图宽度（#2:110mm->\\linewidth）",
+        "l": [],
+        "a": 1.038,
+        "i": 7.6,
+        "m1": 303.52,
+        "m2": 1.038
+      },
+      {
+        "id": "width-4",
+        "note": "定点插图宽度（#4:107mm->\\linewidth）",
+        "l": [],
+        "a": 1.138,
+        "i": 8.0,
+        "m1": 282.98,
+        "m2": 1.138
+      },
+      {
+        "id": "width-6",
+        "note": "定点插图宽度（#6:110mm->\\linewidth）",
+        "l": [],
+        "a": 1.182,
+        "i": 8.4,
+        "m1": 253.44,
+        "m2": 1.182
+      },
+      {
+        "id": "width-9",
+        "note": "定点插图宽度（#9:110mm->\\linewidth）",
+        "l": [],
+        "a": 1.205,
+        "i": 8.8,
+        "m1": 228.4,
+        "m2": 1.205
+      },
+      {
+        "id": "width-10",
+        "note": "定点插图宽度（#10:104mm->\\linewidth）",
+        "l": [],
+        "a": 1.19,
+        "i": 9.2,
+        "m1": 203.36,
+        "m2": 1.19
+      },
+      {
+        "id": "width-11",
+        "note": "定点插图宽度（#11:107mm->\\linewidth）",
+        "l": [],
+        "a": 1.227,
+        "i": 9.6,
+        "m1": 178.32,
+        "m2": 1.227
+      },
+      {
+        "id": "flow-after-intro",
+        "note": "定点浮动体参数 -> [!b]（figure#1[tbp]）",
+        "l": [],
+        "a": 1.216,
+        "i": 9.6,
+        "m1": 178.32,
+        "m2": 1.216
+      },
+      {
+        "id": "retry-local-font",
+        "note": "删除正文 10 处行内字号切换（\\Huge, \\Large, \\small）",
+        "l": [],
+        "a": 1.707,
+        "i": 9.6,
+        "m1": 107.82,
+        "m2": 1.707
+      },
+      {
+        "id": "retry-pagebreak",
+        "note": "删除第 48 行 1 处连续正文分页（\\newpage）；结构/图表分页保留，整篇重编译验收",
+        "l": [],
+        "a": 1.709,
+        "i": 9.6,
+        "m1": 88.32,
+        "m2": 1.709
+      }
+    ],
+    "rejected": [],
+    "blocked": [],
+    "skipped": []
+  }
+}

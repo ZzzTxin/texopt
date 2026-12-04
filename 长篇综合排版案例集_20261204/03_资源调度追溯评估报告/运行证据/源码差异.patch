@@ -1,0 +1,232 @@
+--- 原稿/main.tex
++++ 模型处理后/main.tex
+@@ -6,9 +6,35 @@
+ \setlength{\parskip}{10pt}
+ \setlength{\columnsep}{7mm}
+ \titleformat{\section}{\Large\bfseries}{\thesection}{0.6em}{}
+-\title{\Huge 多队列资源调度的批次追溯与复核流程}
++\title{\LARGE 多队列资源调度的批次追溯与复核流程}
+ \author{texopt 综合排版合成演示}
+ \date{}
++
++% ===== texopt: 排版质量宏（自动注入，仅影响断行质量，不改内容） =====
++\emergencystretch=1.5em
++\clubpenalty=10000
++\widowpenalty=10000
++\displaywidowpenalty=10000
++\doublehyphendemerits=5000
++\finalhyphendemerits=5000
++% ===== texopt end =====
++
++\usepackage{xurl}  % texopt: 允许超长 URL 断行
++
++\usepackage{tabularx}
++
++% ===== texopt: 页面平衡 ====
++% 浮动体放置与页面平衡调优（只影响浮动体分配/底部对齐，不改内容）
++\raggedbottom
++\setcounter{topnumber}{3}
++\setcounter{bottomnumber}{2}
++\setcounter{totalnumber}{4}
++\renewcommand{\topfraction}{0.8}
++\renewcommand{\bottomfraction}{0.7}
++\renewcommand{\textfraction}{0.08}
++\renewcommand{\floatpagefraction}{0.7}
++% ===== texopt end ====
++
+ \begin{document}
+ \maketitle
+ \begin{abstract}
+@@ -25,9 +51,9 @@
+ 
+ 系统以执行节点为来源单位，以二十分钟窗口为组织单位。来源单位回答记录由谁产生，窗口回答记录在什么范围内被共同检查。两者之间允许一对多关系，但不允许用窗口编号替代来源编号。这样既能比较同一来源在相邻窗口中的变化，也能查看同一窗口内不同来源的状态差异。
+ 
+-\begin{figure}[H]
+-\centering
+-\includegraphics[width=110mm]{figs/figure1.pdf}
++\begin{figure}[!b]
++\centering
++\includegraphics[width=\linewidth]{figs/figure1.pdf}
+ \caption{登记、检查、窗口固定与汇总之间的处理关系。各阶段的内容与连接顺序在排版前后保持一致。}
+ \label{fig:f1}
+ \end{figure}
+@@ -46,11 +72,11 @@
+ 
+ 字段检查采用固定的顺序：先判断记录是否能够分列，再判断字段类型，随后检查取值形式，最后检查同一来源的局部顺序。这样安排是为了让错误信息尽量接近实际失败位置。例如无法读取时间的记录不进入窗口划分，也不会被误报为某个窗口缺少一个样本。
+ 
+-\begin{table}[h!]
++\begin{table}[!b]
+ \centering
+ \caption{输入字段与检查范围。单元格描述不能在修复时删节。}
+ \label{tab:t1}
+-\begin{tabular}{lrr}
++\begin{tabularx}{\linewidth}{Xrr}
+ \toprule
+ 检查内容 & 登记数 & 待复核 \\
+ \midrule
+@@ -59,13 +85,13 @@
+ 有效数值与明确缺失状态的区分及原值保留 & 22 & 2 \\
+ 重复条目与正常相同读数的记录级判别 & 24 & 1 \\
+ \bottomrule
+-\end{tabular}
++\end{tabularx}
+ \end{table}
+-{\Large 对于类型正确但取值超出预设演示范围的字段，流程同时保存原值和范围标记。范围标记只提示需要复核，不对原值截断或重标度。截断虽然可能让表格更整齐，却会改变后续汇总使用的数值；在本演示中，任何这种内容处理都必须先成为明确的数据规则，而不能隐藏在格式清理步骤中。}
++{ 对于类型正确但取值超出预设演示范围的字段，流程同时保存原值和范围标记。范围标记只提示需要复核，不对原值截断或重标度。截断虽然可能让表格更整齐，却会改变后续汇总使用的数值；在本演示中，任何这种内容处理都必须先成为明确的数据规则，而不能隐藏在格式清理步骤中。}
+ 
+ 重复记录的判断需要两个条件同时成立：来源编号相同，且记录凭据相同。仅凭时间接近或数值相同不足以认定重复，因为两个连续采样可能具有相同读数。被判定为重复的记录仍保存在原始集合中，只是在当前有效集合里保留一个引用，并记录其余副本的文件位置。
+ 
+-\begin{itemize}[itemsep=16pt,topsep=16pt,parsep=10pt]
++\begin{itemize}
+ \item 保留原始输入：状态标记与原值分开，异常不能隐式改成正常。
+ \item 核对数量守恒：登记、有效、重复与待复核数量需要对应。
+ \item 固定读取顺序：先形成输入清单，再按编号执行字段检查。
+@@ -78,20 +104,20 @@
+ 
+ 登记阶段的日志按来源编号聚合，同时保留事件级明细。聚合视图用于发现某个来源是否连续失败，明细视图用于定位具体字段。两者具有不同粒度，不能相互替代。本文表格给出聚合示例，原始样例的每一条检查决定则可通过来源编号和记录序号回到对应输入。
+ 
+-\section{\Huge 队列窗口与事件关联}
++\section{ 队列窗口与事件关联}
+ 窗口划分以记录携带的事件时间为主，接收时间作为辅助信息。窗口采用左闭右开的区间，同一条记录只能归属一个主窗口。恰好落在右边界的记录进入下一窗口，避免在相邻摘要中重复计数。这个边界约定在公式、表格与示意图中保持一致，不根据页面上是否容易显示而更换。
+ 
+ 对于没有可解析事件时间的记录，流程不使用当前系统时间代填。代填会让原本相同的输入在不同日期得到不同窗口，破坏复现条件。这类记录进入待复核集合，并携带已经通过的字段检查结果。后续若人工决定了归属窗口，应保存决定凭据，并把重新计算的窗口版本与旧版本分开。
+ 
+ 相邻窗口之间只传播状态信息，不重复传播已计入的数值。前一窗口存在未解决事件时，后一窗口可以显示关联提示，但不会自动继承其失败结论。这样的区分使批次复核能够表达跨窗口关系，同时保留每个窗口自己的有效样本集合，避免一个早期异常使整段后续记录都失去独立解释。
+ 
+-\vspace{18mm}
++
+ 
+ 迟到记录的处理采用版本化方式。若窗口尚未关闭，迟到记录可以按原有顺序插入并重算；若窗口已经归档，则产生一个修订版本，明确列出新增记录与变化位置。旧版本继续保留，不能仅替换文件后声称历史结果从未改变。本文的合成样例包含一个关闭前到达和一个关闭后到达的记录。
+ 
+-\begin{figure}[h!]
+-\centering
+-\includegraphics[width=104mm]{figs/figure2.pdf}
++\begin{figure}[tbp]
++\centering
++\includegraphics[width=\linewidth]{figs/figure2.pdf}
+ \caption{六个窗口的固定示例值。三条曲线分别对应演示配置A、B、C，不能解释为真实方法性能。}
+ \label{fig:f2}
+ \end{figure}
+@@ -124,7 +150,7 @@
+ 
+ 输出协议规定先写临时文件，核对数量与摘要后再发布本次产物清单。多个输出文件共同属于一个版本，不能把新表格与旧曲线混合展示。若发布中途失败，读者仍能读取上一完整版本；本次未完成版本则保留失败说明。本文并未演示分布式事务，发布范围限定在单机目录内。
+ 
+-\begin{itemize}[itemsep=16pt,topsep=16pt,parsep=10pt]
++\begin{itemize}
+ \item 窗口成员固定后才计算示例统计量，空集合不以数字零代替。
+ \item 每个输出记录参与计算的输入编号，图表只展示同一版本的结果。
+ \item 发生失败时保留已有检查点，同时记录后续重新执行的条件。
+@@ -146,11 +172,11 @@
+ 
+ 表中的记录数量来自预先指定的整数序列，统计值来自固定的小数序列。构造时确保每个数量都可由状态分项相加得到，但没有用这些数字拟合真实分布。图中的三条曲线也只对应三组示例配置，不代表竞争算法。读取图例时应把名称理解为演示条件，不能理解为方法排名。
+ 
+-\begin{table}[h!]
++\begin{table}[!b]
+ \centering
+ \caption{构造的窗口核对记录。有效数与待复核数均保留原始口径。}
+ \label{tab:t2}
+-\begin{tabular}{lrr}
++\begin{tabularx}{\linewidth}{Xrr}
+ \toprule
+ 窗口与说明 & 有效数 & 待复核 \\
+ \midrule
+@@ -160,17 +186,17 @@
+ 窗口W4：关闭后迟到记录形成独立修订版本 & 20 & 4 \\
+ 窗口W5：无有效成员时输出明确空集合状态 & 0 & 0 \\
+ \bottomrule
+-\end{tabular}
++\end{tabularx}
+ \end{table}
+ 结果核对分两步进行。第一步核对窗口编号、成员数量与状态计数，确保输入和输出之间没有隐式增删；第二步按公式重新计算示例统计量，检查舍入前后的记录。若数量核对失败，即使曲线看起来平滑也不进入数值比较，因为平滑外观不能排除记录丢失或错误分组。
+ 
+-\vspace{20mm}
+-
+-{\Large 对含缺失字段的样例，本文同时报告有效记录数和待复核记录数。这样相同的均值也可能对应不同的证据规模。一个只有少量有效输入的窗口不能因为数值与完整窗口接近就被认为同等可靠。本文不定义新的置信区间，而是直接保留能够说明计算范围的计数，避免增加没有统计依据的结论。}
+-
+-\begin{figure}[H]
+-\centering
+-\includegraphics[width=112mm]{figs/figure3.pdf}
++
++
++{ 对含缺失字段的样例，本文同时报告有效记录数和待复核记录数。这样相同的均值也可能对应不同的证据规模。一个只有少量有效输入的窗口不能因为数值与完整窗口接近就被认为同等可靠。本文不定义新的置信区间，而是直接保留能够说明计算范围的计数，避免增加没有统计依据的结论。}
++
++\begin{figure}[tbp]
++\centering
++\includegraphics[width=\linewidth]{figs/figure3.pdf}
+ \caption{八个窗口的合成状态分布。行表示状态类型，列表示窗口，数字仅用于复核显示内容。}
+ \label{fig:f3}
+ \end{figure}
+@@ -184,16 +210,16 @@
+ 
+ 处理流程见图\ref{fig:f1}，示例曲线见图\ref{fig:f2}，状态分布见图\ref{fig:f3}；窗口计数见表\ref{tab:t2}，计算定义见式\eqref{eq:mean}与式\eqref{eq:deviation}。
+ 
+-\section{\Huge 负载变化与恢复路径}
++\section{ 负载变化与恢复路径}
+ 敏感性检查只改变一个配置项，其余输入与规则保持固定。本文依次改变窗口关闭等待、批次处理顺序和有效字段选择，观察成员清单与状态标签是否按预期变化。这里关注变化是否可解释，而不以某个汇总数字更大或更小作为成功标准。所有演示配置均在执行前写入清单。
+ 
+ 等待时间缩短时，部分原本能在关闭前到达的记录转入修订版本。此时基础版本的有效数量下降并不表示输入被删除，因为修订版本仍保留相关编号。复核人员应先查看版本关联，再比较数量。若直接把两个不同输入边界的版本并列成性能曲线，就会把口径变化错误解释为系统能力变化。
+ 
+-\begin{table}[h!]
++\begin{table}[tbp]
+ \centering
+ \caption{异常恢复的执行条件。完整描述在两份稿件中逐字保持。}
+ \label{tab:t3}
+-\begin{tabular}{lrr}
++\begin{tabularx}{\linewidth}{Xrr}
+ \toprule
+ 失败与恢复条件 & 样例数 & 待决定 \\
+ \midrule
+@@ -202,15 +228,15 @@
+ 输出发布中断：核对清单后重新生成正式产物 & 4 & 0 \\
+ 配置版本变化：新建运行而不拼接旧中间结果 & 5 & 0 \\
+ \bottomrule
+-\end{tabular}
++\end{tabularx}
+ \end{table}
+ 改变批次读取顺序时，最终窗口成员不应变化。流程通过显式排序抵消目录枚举和消息到达顺序的影响。若最终结果随读取顺序变化，应优先排查隐式覆盖、重复判定和共享缓存，而不是修改数值舍入方式。本文的排序检查保留输入排列与最终清单两个文件，便于重现问题。
+ 
+ 异常恢复分为可重复执行和需要人工决定两类。文件暂时不可读属于前者，来源身份冲突属于后者。可重复执行的步骤使用相同输入重新运行，并限制尝试次数；需要人工决定的步骤则停止自动推进，记录待办原因。不能以不断重试代替缺失的判断依据，也不能把超时直接解释为数据无效。
+ 
+-\begin{figure}[h]
+-\centering
+-\includegraphics[width=106mm]{figs/figure4.pdf}
++\begin{figure}[tbp]
++\centering
++\includegraphics[width=\linewidth]{figs/figure4.pdf}
+ \caption{四类检查路径的构造记录数。条形图用于对照异常路径，不用于估计实际异常发生率。}
+ \label{fig:f4}
+ \end{figure}
+@@ -227,27 +253,27 @@
+ 
+ 归档目录采用按运行分组的结构。输入文件以只读副本形式保存，处理中的临时文件写入独立目录，正式输出在验收后进入产物目录。即使临时计算失败，原始输入也保持原样。这个结构并不能自动阻止所有误操作，但能减少读取与写入路径混淆，并为完整性检查提供明确范围。
+ 
+-\begin{figure}[H]
+-\centering
+-\includegraphics[width=108mm]{figs/figure5.pdf}
++\begin{figure}[tbp]
++\centering
++\includegraphics[width=\linewidth]{figs/figure5.pdf}
+ \caption{运行归档的四类清单。输入、配置、阶段记录与正式产物分别保存，以便追溯同一版本。}
+ \label{fig:f5}
+ \end{figure}
+ 长标识符用于演示跨系统关联凭据。它可以包含较长的英文字符序列，而不适合靠人工逐字抄录。显示时允许排版引擎在字母间选择可选断行点，保存到数据文件中的原始字符串仍不改变。标识符的完整性应由内容核对保证，不能通过缩短编号或省略中间字符来消除版面溢出。
+ 
+-\vspace{16mm}
++
+ 
+ 演示链接使用专门保留的示例域名，只说明目录层级与资源名称的表达方式，不指向真实数据服务。链接在页面上需要能够换行，但协议、路径与字符顺序均保持原样。若读者复制链接，得到的应是完整地址。把链接藏到另一个短文本后面虽然能节省空间，却不符合本例展示原始追溯凭据的目的。
+ 
+ 下面是冻结的示例追溯编号，允许可选断行但不允许缩写：
+ 
+-SYNTHETICQUEUESCHEDULINGAUDITWINDOWMEMBERSHIPCONFIGURATIONARCHIVECHECKPOINTIDENTIFIERFORCOMPLETECONTENTTRACEABILITY。
++SYNTHETICQUE\-UESCHEDULING\-AUDITWINDOWM\-EMBERSHIPCON\-FIGURATIONAR\-CHIVECHECKPO\-INTIDENTIFIE\-RFORCOMPLETE\-CONTENTTRACE\-ABILITY。
+ 
+ 示例归档地址为：
+ 
+ \url{https://example.org/synthetic/queue-scheduling-audit/archive/configuration/ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789}
+ 
+-\begin{itemize}[itemsep=16pt,topsep=16pt,parsep=10pt]
++\begin{itemize}
+ \item 清单摘要用于定位变化，最终内容核对仍可回到完整记录。
+ \item 长编号和链接允许换行，字符顺序及路径不允许被删改。
+ \item 正式归档保留原始输入、当前配置、阶段日志与产物列表。

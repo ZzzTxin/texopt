@@ -1,0 +1,132 @@
+[
+  {
+    "id": "noindent-45",
+    "kind": "noindent",
+    "line": 45,
+    "severity": "cosmetic",
+    "location": "",
+    "issue": "\\noindent 手工取消缩进（应交给文档全局样式）",
+    "suggestion": "删除该 \\noindent，让段落缩进交给文档全局样式（除非紧跟在定理类环境后需抑制缩进）",
+    "edit_hint": "",
+    "suggested_actions": [],
+    "source_line": "\\noindent\\textbf{关键词：}合成记录；状态核对；窗口汇总；异常恢复；内容追溯"
+  },
+  {
+    "id": "parskip-6",
+    "kind": "parskip",
+    "line": 6,
+    "severity": "moderate",
+    "location": "",
+    "issue": "\\parskip=10pt（10.0pt）过大，整篇段落间距失衡",
+    "suggestion": "\\parskip 过大（整篇段距）——每页都会显得松散、留白偏多；建议收敛到 ≤ 8pt 或交给文档类默认（闭环已自动收敛）",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_parskip"
+    ],
+    "source_line": "\\setlength{\\parskip}{10pt}"
+  },
+  {
+    "id": "overfull_hbox-56",
+    "kind": "overfull_hbox",
+    "line": 56,
+    "severity": "moderate",
+    "location": "",
+    "issue": "正文行溢出 96.4548pt too wide（第 56--57 行）",
+    "suggestion": "定位到该行的长词/长公式：允许断词（插入 \\- 或 hyphenat 规则）、把长 URL 换 \\url{...}、或轻微改写该句（保义）让断行点更多。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_fig_width",
+      "set_fig_width",
+      "add_hyphenation_points",
+      "fix_table_width",
+      "sanitize_float_specs"
+    ],
+    "source_line": "\\includegraphics[width=110mm]{figs/figure1.pdf}"
+  },
+  {
+    "id": "overfull_hbox-120",
+    "kind": "overfull_hbox",
+    "line": 120,
+    "severity": "moderate",
+    "location": "",
+    "issue": "正文行溢出 79.38316pt too wide（第 120--121 行）",
+    "suggestion": "定位到该行的长词/长公式：允许断词（插入 \\- 或 hyphenat 规则）、把长 URL 换 \\url{...}、或轻微改写该句（保义）让断行点更多。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_fig_width",
+      "set_fig_width",
+      "add_hyphenation_points",
+      "fix_table_width",
+      "sanitize_float_specs"
+    ],
+    "source_line": "\\includegraphics[width=104mm]{figs/figure2.pdf}"
+  },
+  {
+    "id": "manual_pagebreak-167",
+    "kind": "manual_pagebreak",
+    "line": 167,
+    "severity": "moderate",
+    "location": "",
+    "issue": "手动分页 \\newpage（需区分结构分隔与连续正文分页；有用途的边界保留）",
+    "suggestion": "先确认分页用途：章节/附录另起页与 clearpage 图表冲刷应保留。白名单动作仅逐处尝试普通连续正文分页；上下文不明时不删除，不能仅凭留白面积或页数减少判断收益。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "remove_manual_pagebreak"
+    ],
+    "source_line": "\\newpage"
+  },
+  {
+    "id": "overfull_hbox-199",
+    "kind": "overfull_hbox",
+    "line": 199,
+    "severity": "moderate",
+    "location": "",
+    "issue": "正文行溢出 102.14536pt too wide（第 199--200 行）",
+    "suggestion": "定位到该行的长词/长公式：允许断词（插入 \\- 或 hyphenat 规则）、把长 URL 换 \\url{...}、或轻微改写该句（保义）让断行点更多。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_fig_width",
+      "set_fig_width",
+      "add_hyphenation_points",
+      "fix_table_width",
+      "sanitize_float_specs"
+    ],
+    "source_line": "\\includegraphics[width=112mm]{figs/figure3.pdf}"
+  },
+  {
+    "id": "overfull_hbox-239",
+    "kind": "overfull_hbox",
+    "line": 239,
+    "severity": "moderate",
+    "location": "",
+    "issue": "正文行溢出 85.0737pt too wide（第 239--240 行）",
+    "suggestion": "定位到该行的长词/长公式：允许断词（插入 \\- 或 hyphenat 规则）、把长 URL 换 \\url{...}、或轻微改写该句（保义）让断行点更多。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_fig_width",
+      "set_fig_width",
+      "add_hyphenation_points",
+      "fix_table_width",
+      "sanitize_float_specs"
+    ],
+    "source_line": "\\includegraphics[width=106mm]{figs/figure4.pdf}"
+  },
+  {
+    "id": "overfull_hbox-258",
+    "kind": "overfull_hbox",
+    "line": 258,
+    "severity": "moderate",
+    "location": "",
+    "issue": "正文行溢出 90.76425pt too wide（第 258--259 行）",
+    "suggestion": "定位到该行的长词/长公式：允许断词（插入 \\- 或 hyphenat 规则）、把长 URL 换 \\url{...}、或轻微改写该句（保义）让断行点更多。",
+    "edit_hint": "",
+    "suggested_actions": [
+      "normalize_fig_width",
+      "set_fig_width",
+      "add_hyphenation_points",
+      "fix_table_width",
+      "sanitize_float_specs"
+    ],
+    "source_line": "\\includegraphics[width=108mm]{figs/figure5.pdf}"
+  }
+]

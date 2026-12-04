@@ -1,0 +1,75 @@
+{
+  "proposals": {
+    "schema": "texopt.proposals/v1",
+    "round": 2,
+    "assessment": "图片越栏已消除；全文复核发现页顶表格可能先于所属小节标题出现，试验页底放置以改善先说明后读表的阅读路径。由现行全局验收决定保留或回滚。",
+    "proposals": [
+      {
+        "id": "table-after-context-1",
+        "issue": "table_text_relation",
+        "location": "第2页表1",
+        "severity": "moderate",
+        "reason": "当前表格在所属章节标题和解释段落之前进入页顶；页底放置可能让读者先获得上下文，同时保持文字、单元格及表格编号不变。",
+        "action": "set_float_spec",
+        "target": "table#2",
+        "params": {
+          "spec": "!b"
+        }
+      },
+      {
+        "id": "table-after-context-2",
+        "issue": "table_text_relation",
+        "location": "第5页表2",
+        "severity": "moderate",
+        "reason": "当前表格在所属章节标题和解释段落之前进入页顶；页底放置可能让读者先获得上下文，同时保持文字、单元格及表格编号不变。",
+        "action": "set_float_spec",
+        "target": "table#4",
+        "params": {
+          "spec": "!b"
+        }
+      },
+      {
+        "id": "table-after-context-3",
+        "issue": "table_text_relation",
+        "location": "第6页表3",
+        "severity": "moderate",
+        "reason": "当前表格在所属章节标题和解释段落之前进入页顶；页底放置可能让读者先获得上下文，同时保持文字、单元格及表格编号不变。",
+        "action": "set_float_spec",
+        "target": "table#6",
+        "params": {
+          "spec": "!b"
+        }
+      }
+    ]
+  },
+  "outcome": {
+    "applied": [
+      {
+        "id": "table-after-context-1",
+        "note": "定点浮动体参数 -> [!b]（table#2[tbp]）",
+        "l": [],
+        "a": 0.519,
+        "i": 5.2,
+        "m1": 77.92,
+        "m2": 0.519
+      },
+      {
+        "id": "table-after-context-2",
+        "note": "定点浮动体参数 -> [!b]（table#4[tbp]）",
+        "l": [],
+        "a": 0.516,
+        "i": 5.2,
+        "m1": 77.92,
+        "m2": 0.516
+      }
+    ],
+    "rejected": [
+      {
+        "id": "table-after-context-3",
+        "reason": "model1 与 model2 均无改善"
+      }
+    ],
+    "blocked": [],
+    "skipped": []
+  }
+}

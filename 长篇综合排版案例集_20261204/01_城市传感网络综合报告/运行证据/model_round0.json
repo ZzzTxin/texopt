@@ -1,0 +1,91 @@
+{
+  "proposals": {
+    "schema": "texopt.proposals/v1",
+    "round": 0,
+    "assessment": "依据完整请求包与逐页图，修复真实栏宽与默认阈值之间的覆盖缺口，保持正文和原图。",
+    "proposals": [
+      {
+        "id": "word-step4",
+        "issue": "residual_long_identifier",
+        "location": "规则稿第8页，追溯编号",
+        "severity": "moderate",
+        "reason": "默认间隔12仍有41.21144pt溢出，不能在当前已分段源码上重新命中；从相同冻结原稿使用间隔4的白名单断词，保留全部字符。",
+        "action": "add_hyphenation_points",
+        "params": {
+          "min_chars": 80,
+          "step": 4
+        }
+      }
+    ]
+  },
+  "outcome": {
+    "applied": [
+      {
+        "id": "word-step4",
+        "note": "为 1 个超长词插入 \\- 断词点（最长 112 字符）",
+        "l": [],
+        "a": 2.172,
+        "i": 0.0,
+        "m1": 572.61,
+        "m2": 2.172
+      }
+    ],
+    "rejected": [],
+    "blocked": [],
+    "skipped": []
+  },
+  "subsequent_rule_result": {
+    "status": "NEEDS_REVIEW",
+    "l": [],
+    "a": 1.703,
+    "i": 3.2,
+    "scored": true,
+    "gate": [],
+    "gate_suggestions": [],
+    "p": 11.254,
+    "m1": 172.01,
+    "m2": 1.703,
+    "pages": 8,
+    "tex": "D:\\桌面\\texopt\\workbench\\long_showcase_20261204\\runs\\01_城市传感网络综合报告\\after\\main.tex",
+    "pdf": "D:\\桌面\\texopt\\workbench\\long_showcase_20261204\\runs\\01_城市传感网络综合报告\\after\\main.pdf",
+    "advisory_count": 7,
+    "accepted": 9,
+    "attempts": 10,
+    "visual_defects": [
+      {
+        "kind": "bottom_blank",
+        "page": 4,
+        "severity": "high",
+        "metric": 0.501,
+        "detail": "第4页底部空白达 50%"
+      },
+      {
+        "kind": "mid_gap",
+        "page": 4,
+        "severity": "high",
+        "metric": 0.501,
+        "detail": "第4页中部有 50% 页高的连续空洞（位置 0.75）"
+      },
+      {
+        "kind": "bottom_blank",
+        "page": 8,
+        "severity": "moderate",
+        "metric": 0.274,
+        "detail": "第8页底部空白 27%"
+      }
+    ],
+    "ink_mean": 0.0595,
+    "a_before": 2.172,
+    "pages_before": 9,
+    "m1_before": 572.61,
+    "m2_before": 2.172,
+    "conference": null,
+    "aesthetic_shadow": null,
+    "aesthetic_shadow_baseline": null,
+    "aesthetic_shadow_files": [],
+    "blocked": [
+      "page_balance",
+      "pagebreak_rm"
+    ]
+  }
+}

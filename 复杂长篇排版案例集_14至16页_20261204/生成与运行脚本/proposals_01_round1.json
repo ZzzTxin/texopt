@@ -1,0 +1,67 @@
+{
+  "schema": "texopt.proposals/v1",
+  "round": 1,
+  "assessment": "已审阅完整请求包和全篇缩略图，结合源码目标定位逐项修复复杂浮动队列与残余布局；所有操作只提出白名单候选，编译评分决定接受或回滚。",
+  "proposals": [
+    {
+      "id": "portrait-scale",
+      "issue": "page_rhythm",
+      "location": "规则稿第7页纵向恢复协议图（float#8）",
+      "severity": "moderate",
+      "reason": "第7页主要由两张图占据，纵向流程仍有重排空间；从0.4降至0.32页高，预计内部文字约11.5pt仍可读，只缩放同一原图，检查整篇密度与浮动队列。",
+      "action": "reduce_oversized_figures",
+      "params": {
+        "max_height_frac": 0.32,
+        "subfig_max_sum": 0.95
+      }
+    },
+    {
+      "id": "table1-context",
+      "issue": "table_text_relation",
+      "location": "规则稿第2页表1与输入登记章节",
+      "severity": "moderate",
+      "reason": "表1当前早于所属第2节标题进入页顶，试验页底让输入说明先出现，正文与单元格完全不变。",
+      "action": "set_float_spec",
+      "params": {
+        "spec": "!b"
+      },
+      "target": "table#2"
+    },
+    {
+      "id": "table2-context",
+      "issue": "table_text_relation",
+      "location": "规则稿第4页表2与第5节标题",
+      "severity": "moderate",
+      "reason": "表2在第5节标题之前浮到页顶，试验页底恢复先说明后读表的路径，并检查后续页变化。",
+      "action": "set_float_spec",
+      "params": {
+        "spec": "!b"
+      },
+      "target": "table#4"
+    },
+    {
+      "id": "pair-after-conflicts",
+      "issue": "figure_text_relation",
+      "location": "规则稿第9页并排图与第8节说明",
+      "severity": "moderate",
+      "reason": "并排图在页顶，第8节冲突说明从前页接续；试验页底，保留子图标签和两张原图，观察内容是否更连贯。",
+      "action": "set_float_spec",
+      "params": {
+        "spec": "!b"
+      },
+      "target": "figure#11"
+    },
+    {
+      "id": "budget-context",
+      "issue": "table_text_relation",
+      "location": "规则稿第12页表6与资源章节",
+      "severity": "moderate",
+      "reason": "资源表在第11节标题之前出现；试验页底位置，保持表中恢复条件与数值不变。",
+      "action": "set_float_spec",
+      "params": {
+        "spec": "!b"
+      },
+      "target": "table#15"
+    }
+  ]
+}

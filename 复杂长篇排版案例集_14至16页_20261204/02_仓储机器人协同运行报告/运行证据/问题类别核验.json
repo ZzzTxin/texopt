@@ -1,0 +1,454 @@
+{
+  "case": "02_仓储机器人协同运行报告",
+  "actual_linewidth_mm": 76.1,
+  "distinct_detected_problem_types": 17,
+  "types_cleared": 17,
+  "rows": [
+    {
+      "id": "absolute_figure",
+      "name": "绝对图宽超过真实栏宽或版心",
+      "location": "源码标签fig:f1、f2、f4、f5、f8、f9、f10",
+      "original_occurrences": 7,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "set_fig_width",
+      "original_evidence": [
+        {
+          "line": 40,
+          "detail": "fig#1: 107mm > 76.10mm实际可用宽度"
+        },
+        {
+          "line": 106,
+          "detail": "fig#2: 110mm > 76.10mm实际可用宽度"
+        },
+        {
+          "line": 226,
+          "detail": "fig#4: 107mm > 76.10mm实际可用宽度"
+        },
+        {
+          "line": 251,
+          "detail": "fig#6: 110mm > 76.10mm实际可用宽度"
+        },
+        {
+          "line": 357,
+          "detail": "fig#9: 110mm > 76.10mm实际可用宽度"
+        },
+        {
+          "line": 399,
+          "detail": "fig#10: 104mm > 76.10mm实际可用宽度"
+        },
+        {
+          "line": 448,
+          "detail": "fig#11: 107mm > 76.10mm实际可用宽度"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "relative_figure",
+      "name": "相对图宽大于一栏",
+      "location": "图3：1.12\\linewidth",
+      "original_occurrences": 1,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "normalize_fig_width",
+      "original_evidence": [
+        {
+          "line": 182,
+          "detail": "1.12\\linewidth"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "figure_height",
+      "name": "纵向流程图高度过大",
+      "location": "恢复协议图（源码fig:f6）：0.47\\textheight",
+      "original_occurrences": 1,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "reduce_oversized_figures",
+      "original_evidence": [
+        {
+          "line": 232,
+          "detail": "0.47\\textheight"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "subfigure_sum",
+      "name": "并排子图总宽超栏",
+      "location": "图7：0.56+0.55倍栏宽",
+      "original_occurrences": 1,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "reduce_oversized_figures",
+      "original_evidence": [
+        {
+          "line": 308,
+          "detail": "1.11"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "table_width",
+      "name": "长说明列造成表格过宽",
+      "location": "表1、2、3、5、6",
+      "original_occurrences": 5,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "fix_table_width",
+      "original_evidence": [
+        {
+          "detail": "89.47455pt too wide",
+          "lines": "61--71",
+          "line": 61
+        },
+        {
+          "detail": "98.08455pt too wide",
+          "lines": "162--173",
+          "line": 162
+        },
+        {
+          "detail": "89.47455pt too wide",
+          "lines": "205--215",
+          "line": 205
+        },
+        {
+          "detail": "109.47455pt too wide",
+          "lines": "380--390",
+          "line": 380
+        },
+        {
+          "detail": "109.47455pt too wide",
+          "lines": "420--430",
+          "line": 420
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "table_narrow",
+      "name": "固定列过窄导致表格失衡",
+      "location": "表4",
+      "original_occurrences": 1,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "fix_table_width",
+      "original_evidence": [
+        {
+          "line": 291,
+          "detail": "p{12mm}p{12mm}"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "title_size",
+      "name": "文档标题字号过大",
+      "location": "首页标题",
+      "original_occurrences": 1,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "normalize_title",
+      "original_evidence": [
+        {
+          "line": 12,
+          "detail": "Huge"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "heading_size",
+      "name": "章节及小节标题字号超限",
+      "location": "第3、8、11节及两处小节",
+      "original_occurrences": 5,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "normalize_heading_size",
+      "original_evidence": [
+        {
+          "line": 91,
+          "detail": "\\section{\\Huge 事件窗口与任务关联}"
+        },
+        {
+          "line": 282,
+          "detail": "\\section{\\Huge 多设备冲突与一致性约定}"
+        },
+        {
+          "line": 336,
+          "detail": "\\subsection{\\Large 逻辑时间与关闭边界}"
+        },
+        {
+          "line": 411,
+          "detail": "\\section{\\Huge 资源预算与队列背压}"
+        },
+        {
+          "line": 490,
+          "detail": "\\subsection{\\Large 材料交接与复核条件}"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "local_size",
+      "name": "正文局部字号不统一",
+      "location": "第2、6、9、10、12节",
+      "original_occurrences": 5,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "normalize_local_font_size",
+      "original_evidence": [
+        {
+          "line": 72,
+          "detail": "{\\Large 对于类型正确但取值超出预设演示范围的字段，流程同时保存原值和范围标记。范围标记只提示需要复核，不对原值截"
+        },
+        {
+          "line": 218,
+          "detail": "{\\Large 异常恢复分为可重复执行和需要人工决定两类。文件暂时不可读属于前者，来源身份冲突属于后者。可重复执行的步骤"
+        },
+        {
+          "line": 349,
+          "detail": "{\\Large 对于跨窗口的因果关联，本文只使用显式给定的前后凭据。一个事件较早发生并不足以证明它导致另一个事件。重放图"
+        },
+        {
+          "line": 393,
+          "detail": "{\\small 输出变化被分为成员变化、状态变化和数值变化三类。成员变化需要追溯来源，状态变化需要追溯检查规则，数值变化"
+        },
+        {
+          "line": 469,
+          "detail": "{\\Large 外部引用必须固定到明确版本。本文链接使用示例域名，不声称提供真实服务；路径中的版本段用于说明引用口径。若"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "manual_vspace",
+      "name": "连续正文中的过大垂直间距",
+      "location": "第3、6、12节",
+      "original_occurrences": 3,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "remove_excessive_vspace",
+      "original_evidence": [
+        {
+          "line": 98,
+          "detail": "\\vspace{15mm}"
+        },
+        {
+          "line": 220,
+          "detail": "\\vspace{17mm}"
+        },
+        {
+          "line": 465,
+          "detail": "\\vspace{16mm}"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "list_spacing",
+      "name": "普通及嵌套列表间距过大",
+      "location": "第2、4、7、11、13节",
+      "original_occurrences": 7,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "reduce_list_spacing",
+      "original_evidence": [
+        {
+          "line": 76,
+          "detail": "\\begin{itemize}[itemsep=16pt,topsep=16pt,parsep=10pt]"
+        },
+        {
+          "line": 138,
+          "detail": "\\begin{itemize}[itemsep=16pt,topsep=16pt,parsep=10pt]"
+        },
+        {
+          "line": 267,
+          "detail": "\\begin{itemize}[itemsep=16pt,topsep=16pt,parsep=10pt]"
+        },
+        {
+          "line": 433,
+          "detail": "\\begin{enumerate}[itemsep=14pt,topsep=14pt,parsep=10pt]"
+        },
+        {
+          "line": 435,
+          "detail": "\\begin{itemize}[itemsep=12pt,topsep=12pt]"
+        },
+        {
+          "line": 491,
+          "detail": "\\begin{enumerate}[itemsep=14pt,topsep=14pt,parsep=10pt]"
+        },
+        {
+          "line": 493,
+          "detail": "\\begin{itemize}[itemsep=12pt,topsep=12pt]"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "manual_pagebreak",
+      "name": "普通连续正文中的误分页",
+      "location": "第1节图表之前",
+      "original_occurrences": 1,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "remove_manual_pagebreak",
+      "original_evidence": [
+        {
+          "line": 32,
+          "detail": "\\newpage"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "long_identifier",
+      "name": "长英文凭据不可断行",
+      "location": "第7、12节",
+      "original_occurrences": 2,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "add_hyphenation_points",
+      "original_evidence": [
+        {
+          "line": 261,
+          "detail": "SyntheticWarehousecoordinationCheckpointMembershipArchiveVersionConfigurationIdentifier1。"
+        },
+        {
+          "line": 475,
+          "detail": "SyntheticWarehousecoordinationCheckpointMembershipArchiveVersionConfigurationIdentifier2。"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "long_url",
+      "name": "长URL的连续字符溢出",
+      "location": "第7节",
+      "original_occurrences": 1,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "break_long_urls",
+      "original_evidence": [
+        {
+          "line": 265,
+          "detail": "\\url{https://example.org/synthetic/warehouse-coordination/archive/configuration/abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789}"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "header_abnormal",
+      "name": "长页眉挤占或越过版心",
+      "location": "第2页开始的页眉",
+      "original_occurrences": 1,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "normalize_header",
+      "original_evidence": [
+        {
+          "line": 10,
+          "detail": "本稿用于完整展示合成输入登记检查窗口汇总异常恢复多源冲突事件重放资源预算版本迁移人工复核与长期归档的全部说明并保留每项追溯凭据"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "float_placement",
+      "name": "H强排与不稳定浮动参数",
+      "location": "十张图与六张表，部分连续排列",
+      "original_occurrences": 16,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "sanitize_float_specs / set_float_spec",
+      "original_evidence": [
+        {
+          "line": 38,
+          "detail": "figure#1[H]"
+        },
+        {
+          "line": 57,
+          "detail": "table#2[h!]"
+        },
+        {
+          "line": 104,
+          "detail": "figure#3[h!]"
+        },
+        {
+          "line": 158,
+          "detail": "table#4[h!]"
+        },
+        {
+          "line": 180,
+          "detail": "figure#5[H]"
+        },
+        {
+          "line": 201,
+          "detail": "table#6[h!]"
+        },
+        {
+          "line": 224,
+          "detail": "figure#7[h]"
+        },
+        {
+          "line": 230,
+          "detail": "figure#8[H]"
+        },
+        {
+          "line": 249,
+          "detail": "figure#9[H]"
+        },
+        {
+          "line": 287,
+          "detail": "table#10[H]"
+        },
+        {
+          "line": 308,
+          "detail": "figure#11[h!]"
+        },
+        {
+          "line": 355,
+          "detail": "figure#12[H]"
+        },
+        {
+          "line": 376,
+          "detail": "table#13[h!]"
+        },
+        {
+          "line": 397,
+          "detail": "figure#14[h!]"
+        },
+        {
+          "line": 416,
+          "detail": "table#15[h!]"
+        },
+        {
+          "line": 446,
+          "detail": "figure#16[H]"
+        }
+      ],
+      "remaining_evidence": []
+    },
+    {
+      "id": "parskip",
+      "name": "全局段距偏大",
+      "location": "导言区9pt段距",
+      "original_occurrences": 1,
+      "remaining_occurrences": 0,
+      "status": "已消除",
+      "available_action": "normalize_parskip",
+      "original_evidence": [
+        {
+          "line": 6,
+          "detail": "9pt"
+        }
+      ],
+      "remaining_evidence": []
+    }
+  ],
+  "counting_rule": "只计实际源码或编译中确认存在的不同问题类；同类多处不重复增加类别。浮动参数消除不等于图文关系全部最优，视觉结论另存。"
+}

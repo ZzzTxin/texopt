@@ -1,0 +1,156 @@
+{
+  "synthetic": true,
+  "date": "2026-12-04",
+  "title": "仓储机器人协同运行的事件核对与恢复协议",
+  "generator": "workbench/complex_showcase_20261204/build_originals.py",
+  "frozen_original_hashes": {
+    "main.tex": "8e220834ffbc66286377b67d8210d4d64205cb3305bacf6644b129e62bbb577c",
+    "figs/figure1.pdf": "e0544a5ad174366c079f053c0200ff08e4ec4caf2bc4658111a6887c52d8fa9e",
+    "figs/figure10.pdf": "40752f5f82cd2a566e395f936efea4b5a2fcecb15c870b73ff6a312dfc36f063",
+    "figs/figure2.pdf": "1039fcd46d6a8a05098f46f676b749445d2ad3511fdd2f57c361c488c29b00cc",
+    "figs/figure3.pdf": "ab6634d380997f3a6a9c872ccea929275bf9d9d0f25045a4fa36149541e030af",
+    "figs/figure4.pdf": "52ae69cd462df4adc024b1530f627d7068e326b0e11ce9cdde9996bb91bfe9e1",
+    "figs/figure5.pdf": "dc1d93b9430a11fe590d3b6b6db3d8b413fd23aa03270deb5ba2dab12616b789",
+    "figs/figure6.pdf": "7c8640d534fb23a1f1f6d99c1ad2ba188e356d2f8fe84265fe43600ff8b0b93d",
+    "figs/figure8.pdf": "134723bbb1105b00f82b2bea91da73b8ccdbda6b076862bfb4f71ed4e7fbd984",
+    "figs/figure9.pdf": "e1e32b1cb11c8eec76b7c5453909c5e3e0931a22b92148f292257371d29004fa",
+    "figs/pair_a.pdf": "29d03e2db8a0d30179da644a34bbd9946803068bfeeb46dfdd6f7159aa20b580",
+    "figs/pair_b.pdf": "767f49329f9ee13ab28c47e30feeed5209534f8042245766329198dfbd6cfe84"
+  },
+  "deliberate_layout_defects": [
+    {
+      "id": "absolute_figure",
+      "name": "绝对图宽超过真实栏宽或版心",
+      "location": "源码标签fig:f1、f2、f4、f5、f8、f9、f10",
+      "available_action": "set_fig_width"
+    },
+    {
+      "id": "relative_figure",
+      "name": "相对图宽大于一栏",
+      "location": "图3：1.12\\linewidth",
+      "available_action": "normalize_fig_width"
+    },
+    {
+      "id": "figure_height",
+      "name": "纵向流程图高度过大",
+      "location": "恢复协议图（源码fig:f6）：0.47\\textheight",
+      "available_action": "reduce_oversized_figures"
+    },
+    {
+      "id": "subfigure_sum",
+      "name": "并排子图总宽超栏",
+      "location": "图7：0.56+0.55倍栏宽",
+      "available_action": "reduce_oversized_figures"
+    },
+    {
+      "id": "table_width",
+      "name": "长说明列造成表格过宽",
+      "location": "表1、2、3、5、6",
+      "available_action": "fix_table_width"
+    },
+    {
+      "id": "table_narrow",
+      "name": "固定列过窄导致表格失衡",
+      "location": "表4",
+      "available_action": "fix_table_width"
+    },
+    {
+      "id": "title_size",
+      "name": "文档标题字号过大",
+      "location": "首页标题",
+      "available_action": "normalize_title"
+    },
+    {
+      "id": "heading_size",
+      "name": "章节及小节标题字号超限",
+      "location": "第3、8、11节及两处小节",
+      "available_action": "normalize_heading_size"
+    },
+    {
+      "id": "local_size",
+      "name": "正文局部字号不统一",
+      "location": "第2、6、9、10、12节",
+      "available_action": "normalize_local_font_size"
+    },
+    {
+      "id": "manual_vspace",
+      "name": "连续正文中的过大垂直间距",
+      "location": "第3、6、12节",
+      "available_action": "remove_excessive_vspace"
+    },
+    {
+      "id": "list_spacing",
+      "name": "普通及嵌套列表间距过大",
+      "location": "第2、4、7、11、13节",
+      "available_action": "reduce_list_spacing"
+    },
+    {
+      "id": "manual_pagebreak",
+      "name": "普通连续正文中的误分页",
+      "location": "第1节图表之前",
+      "available_action": "remove_manual_pagebreak"
+    },
+    {
+      "id": "long_identifier",
+      "name": "长英文凭据不可断行",
+      "location": "第7、12节",
+      "available_action": "add_hyphenation_points"
+    },
+    {
+      "id": "long_url",
+      "name": "长URL的连续字符溢出",
+      "location": "第7节",
+      "available_action": "break_long_urls"
+    },
+    {
+      "id": "header_abnormal",
+      "name": "长页眉挤占或越过版心",
+      "location": "第2页开始的页眉",
+      "available_action": "normalize_header"
+    },
+    {
+      "id": "float_placement",
+      "name": "H强排与不稳定浮动参数",
+      "location": "十张图与六张表，部分连续排列",
+      "available_action": "sanitize_float_specs / set_float_spec"
+    },
+    {
+      "id": "parskip",
+      "name": "全局段距偏大",
+      "location": "导言区9pt段距",
+      "available_action": "normalize_parskip"
+    }
+  ],
+  "object_counts": {
+    "sections": 14,
+    "subsections": 2,
+    "figures": 10,
+    "image_files": 11,
+    "tables": 6,
+    "display_equations": 4
+  },
+  "generation_capacity_check": {
+    "case": "02_仓储机器人协同运行报告",
+    "draft_only": true,
+    "original_pages": 15,
+    "capacity_pages": 14,
+    "characters": 22195,
+    "core_paragraphs": 8,
+    "extra_paragraphs": 8,
+    "semantic_estimate_preserved": true,
+    "source_sha256": "8e220834ffbc66286377b67d8210d4d64205cb3305bacf6644b129e62bbb577c"
+  },
+  "content_policy": "合成内容生成后冻结；正文、公式、交叉引用、图表内容不改，优化仅发生在workbench副本。",
+  "figure_label_to_printed_order": {
+    "fig:f1": 1,
+    "fig:f2": 2,
+    "fig:f3": 3,
+    "fig:f4": 4,
+    "fig:f6": 5,
+    "fig:f5": 6,
+    "fig:f7": 7,
+    "fig:f8": 8,
+    "fig:f9": 9,
+    "fig:f10": 10
+  }
+}

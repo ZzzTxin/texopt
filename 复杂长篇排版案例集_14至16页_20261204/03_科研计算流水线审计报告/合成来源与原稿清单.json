@@ -1,0 +1,156 @@
+{
+  "synthetic": true,
+  "date": "2026-12-04",
+  "title": "科研计算流水线的跨阶段审计与复现管理",
+  "generator": "workbench/complex_showcase_20261204/build_originals.py",
+  "frozen_original_hashes": {
+    "main.tex": "5449668303f61ae21152d5665b61f91d623128ae7e68d3df999c3b8b7fb8663e",
+    "figs/figure1.pdf": "c5ed7e28623f6ee839c347b5b0b19380540817264ba28901da2ac0f816e1f61f",
+    "figs/figure10.pdf": "b3344f6fc577492f1fbbdd5e8d271fcde63d40cc7cd9c6f8ec1bf69df28607e6",
+    "figs/figure2.pdf": "02f1741868cfd2ff459d6a4d57e857df8b80acfe1bc469f4fe58b25e7108fdea",
+    "figs/figure3.pdf": "ed99ba76226ca40200f162722f9338ceb121cf48b03a0fc4aacc7a9ea00d017a",
+    "figs/figure4.pdf": "891503ca440829f4fc4dd7d84e5a3195c5f522b78dc061432749024d884f4b11",
+    "figs/figure5.pdf": "59948c3f22adaaa56142774b1e5f9770be8f4b3b48242df5c16b76dabf19e55a",
+    "figs/figure6.pdf": "c8e494c5e0f2116c7175a861a88b1f86dd7ec37ae4c8eef12ac14e1c38ff066e",
+    "figs/figure8.pdf": "9149a6466d34dc4b99d5267e400c4c84a8d67929c0623d9e84411864cad457bd",
+    "figs/figure9.pdf": "5970ce65748892d98c061b65c00739f3cb5f7e5c6f0ba7ab459df6262a67521d",
+    "figs/pair_a.pdf": "1e381404a453fea35091a3759c239994baa428459a7c20411cc56bba229c3e5f",
+    "figs/pair_b.pdf": "51c9d7becd83a8a793c8f0c5035b465811f69dac8b4360b74894f53c74af6a27"
+  },
+  "deliberate_layout_defects": [
+    {
+      "id": "absolute_figure",
+      "name": "绝对图宽超过真实栏宽或版心",
+      "location": "源码标签fig:f1、f2、f4、f5、f8、f9、f10",
+      "available_action": "set_fig_width"
+    },
+    {
+      "id": "relative_figure",
+      "name": "相对图宽大于一栏",
+      "location": "图3：1.12\\linewidth",
+      "available_action": "normalize_fig_width"
+    },
+    {
+      "id": "figure_height",
+      "name": "纵向流程图高度过大",
+      "location": "恢复协议图（源码fig:f6）：0.47\\textheight",
+      "available_action": "reduce_oversized_figures"
+    },
+    {
+      "id": "subfigure_sum",
+      "name": "并排子图总宽超栏",
+      "location": "图7：0.56+0.55倍栏宽",
+      "available_action": "reduce_oversized_figures"
+    },
+    {
+      "id": "table_width",
+      "name": "长说明列造成表格过宽",
+      "location": "表1、2、3、5、6",
+      "available_action": "fix_table_width"
+    },
+    {
+      "id": "table_narrow",
+      "name": "固定列过窄导致表格失衡",
+      "location": "表4",
+      "available_action": "fix_table_width"
+    },
+    {
+      "id": "title_size",
+      "name": "文档标题字号过大",
+      "location": "首页标题",
+      "available_action": "normalize_title"
+    },
+    {
+      "id": "heading_size",
+      "name": "章节及小节标题字号超限",
+      "location": "第3、8、11节及两处小节",
+      "available_action": "normalize_heading_size"
+    },
+    {
+      "id": "local_size",
+      "name": "正文局部字号不统一",
+      "location": "第2、6、9、10、12节",
+      "available_action": "normalize_local_font_size"
+    },
+    {
+      "id": "manual_vspace",
+      "name": "连续正文中的过大垂直间距",
+      "location": "第3、6、12节",
+      "available_action": "remove_excessive_vspace"
+    },
+    {
+      "id": "list_spacing",
+      "name": "普通及嵌套列表间距过大",
+      "location": "第2、4、7、11、13节",
+      "available_action": "reduce_list_spacing"
+    },
+    {
+      "id": "manual_pagebreak",
+      "name": "普通连续正文中的误分页",
+      "location": "第1节图表之前",
+      "available_action": "remove_manual_pagebreak"
+    },
+    {
+      "id": "long_identifier",
+      "name": "长英文凭据不可断行",
+      "location": "第7、12节",
+      "available_action": "add_hyphenation_points"
+    },
+    {
+      "id": "long_url",
+      "name": "长URL的连续字符溢出",
+      "location": "第7节",
+      "available_action": "break_long_urls"
+    },
+    {
+      "id": "header_abnormal",
+      "name": "长页眉挤占或越过版心",
+      "location": "第2页开始的页眉",
+      "available_action": "normalize_header"
+    },
+    {
+      "id": "float_placement",
+      "name": "H强排与不稳定浮动参数",
+      "location": "十张图与六张表，部分连续排列",
+      "available_action": "sanitize_float_specs / set_float_spec"
+    },
+    {
+      "id": "parskip",
+      "name": "全局段距偏大",
+      "location": "导言区9pt段距",
+      "available_action": "normalize_parskip"
+    }
+  ],
+  "object_counts": {
+    "sections": 14,
+    "subsections": 2,
+    "figures": 10,
+    "image_files": 11,
+    "tables": 6,
+    "display_equations": 4
+  },
+  "generation_capacity_check": {
+    "case": "03_科研计算流水线审计报告",
+    "draft_only": true,
+    "original_pages": 15,
+    "capacity_pages": 14,
+    "characters": 22191,
+    "core_paragraphs": 8,
+    "extra_paragraphs": 8,
+    "semantic_estimate_preserved": true,
+    "source_sha256": "5449668303f61ae21152d5665b61f91d623128ae7e68d3df999c3b8b7fb8663e"
+  },
+  "content_policy": "合成内容生成后冻结；正文、公式、交叉引用、图表内容不改，优化仅发生在workbench副本。",
+  "figure_label_to_printed_order": {
+    "fig:f1": 1,
+    "fig:f2": 2,
+    "fig:f3": 3,
+    "fig:f4": 4,
+    "fig:f6": 5,
+    "fig:f5": 6,
+    "fig:f7": 7,
+    "fig:f8": 8,
+    "fig:f9": 9,
+    "fig:f10": 10
+  }
+}
